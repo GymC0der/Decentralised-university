@@ -195,8 +195,6 @@ Computer Science & Engineering
 
 ## 🙏 Acknowledgements
 
-Inspired by the [Decentralised University](https://github.com/GymC0der/decentralised-university) project.
-
 Credora features a new interface, course content, Solidity implementation and immersive 3D campus experience.
 
 ---
