@@ -1,38 +1,204 @@
-# Credora | Decentralized University
+# 🎓 Credora — Decentralized University
 
-## Campus flythrough
+![Three.js](https://img.shields.io/badge/Three.js-3D_Experience-000000?style=for-the-badge&logo=threedotjs)
+![Solidity](https://img.shields.io/badge/Solidity-Smart_Contracts-363636?style=for-the-badge&logo=solidity)
+![Ethereum](https://img.shields.io/badge/Ethereum-Sepolia-627EEA?style=for-the-badge&logo=ethereum)
+![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=for-the-badge&logo=javascript)
+![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=for-the-badge&logo=vite)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel)
 
-Scroll, swipe or use the arrow keys to move through five stops. The library entrance leads to a study desk for My learning, a lecture theatre for courses, the university archives for verification and a faculty office for instructor tools. Menu actions travel to the appropriate stop before opening a form.
+### Learn. Achieve. Verify. Without boundaries.
 
-The five stops share one procedural Three.js environment. A pair of Catmull-Rom splines control position and aim along the same route in both directions. Every menu shortcut passes through the intermediate rooms. The library stacks, gallery, lamps, lecture desks, archive cabinets and office objects use instanced geometry. The renderer uses AI-generated walnut, carpet and shelf textures, a reflection probe and a precomputed lightmap. The lightmap stores warm light, daylight and ambient occlusion for the existing box surfaces. Its face coordinates in src/materials/atlas.bin are specific to this mesh layout and instance order. Re-bake these two assets before changing the geometry. The camera never swaps to a background photo. There are no camera cuts or motion blur.
+Credora is an immersive decentralized education platform that combines interactive 3D web experiences with blockchain-powered academic credentials.
 
-A WebGL 2 capable browser and hardware acceleration are recommended. Reduced motion skips travel. If WebGL is unavailable the navigation and course tools remain accessible. This is a guided camera tour, not a free-walking simulator.
+The platform enables students to explore courses, complete assessments and receive verifiable digital credentials, while authorized instructors manage certificate issuance and revocation through Ethereum smart contracts.
 
-An independent educational project inspired by https://github.com/GymC0der/decentralised-university. The interface, course content and Solidity implementation are new. Built with Vite, vanilla JavaScript, Three.js and WebGL, ethers v6 and Solidity. Fonts are Manrope and Montserrat. Icons are from Lucide.
+---
 
-## Vercel demo
+## ✨ Key Features
 
-1. Extract the archive. Push the contents to a GitHub repository with package.json and index.html at its root.
-2. In Vercel, import that repository. Use the Vite preset, npm run build and output directory dist. Leave the environment variables empty for the wallet-free demo. Deploy.
-3. Open Explore courses, choose Blockchain Foundations, enroll and pass the one-question quiz. Copy the demo ID and check it under Verify. Try Instructor desk to revoke the award. Reload and verify again.
+- Immersive interactive 3D university campus
+- Seamless scroll-driven camera navigation
+- Course enrollment and interactive assessments
+- Blockchain-based digital credentials
+- Public certificate verification
+- Instructor-controlled certificate issuance
+- Permanent on-chain credential revocation
+- MetaMask wallet integration
+- Wallet-free demonstration mode
+- Responsive and accessible navigation
 
-Demo progress and credentials live in localStorage on the same browser and origin. Anyone can modify them. Connecting a wallet in demo mode displays the address only. No transactions are sent. This is a teaching prototype with three short lessons.
+## 🏛️ Explore the Virtual Campus
 
-## Local development
+Credora features five interconnected environments within a continuous Three.js scene.
 
-Use Node 22 and npm. Run npm ci, npm test, npm run dev. Run npm run build to generate dist. Tests compile contracts/Credora.sol, refresh src/abi.json and exercise the registry on an in-memory Ganache chain. A native µWS warning can appear when Ganache uses its JavaScript fallback.
+| Environment | Functionality |
+|---|---|
+| 📚 University Library | Platform introduction |
+| 💻 Study Desk | Personal learning dashboard |
+| 🎓 Lecture Theatre | Course exploration and enrollment |
+| 🗄️ University Archives | Certificate verification |
+| 🏢 Faculty Office | Instructor administration |
 
-## Optional Ethereum Sepolia deployment
+The campus uses real-time 3D rendering, procedural geometry, texture mapping, precomputed lighting and spline-based camera movement rather than static background images.
 
-Use a disposable testnet-only wallet with Sepolia test ETH. The deploying address permanently controls issuance and revocation. Keep the test wallet available in a browser wallet to access Instructor desk.
+## 💡 Problem Statement
 
-1. Install dependencies. Create a private local .env file with RPC_URL set to a Sepolia HTTPS RPC URL and DEPLOYER_KEY set to the test wallet private key. Never commit it or put private keys in VITE_ variables or Vercel. Never use a funded mainnet wallet.
-2. Run node --env-file=.env scripts/deploy.js once. Save the VITE_REGISTRY address it prints. Remove the private .env file when finished.
-3. Set VITE_REGISTRY and VITE_RPC_URL in Vercel and redeploy. Use a browser-compatible public Sepolia RPC endpoint with CORS and usage limits. Both variables are public in the build. For local testing set those two values in .env.local and restart Vite.
-4. Check the footer says Ethereum Sepolia. Enroll with a student wallet. After reviewing work independently, switch to the deploying wallet and issue from Instructor desk using the student address and course. Open My learning in the student account to copy the verification link. Anyone can read that link without a wallet. Revocation is permanent. Switching registries changes which records a link checks.
+Traditional academic certificates can be difficult to authenticate independently. Employers and institutions may need to contact issuing organizations to verify credentials, creating unnecessary delays and administrative overhead.
 
-The contract stores wallet addresses, course numbers, timestamps and revocation status publicly. Use test data only. Course IDs 1–3 correspond to Blockchain Foundations, Smart Contracts and Decentralized Storage. Keep this mapping stable. The quiz runs in the browser and cannot prove completion to the contract. The instructor makes that decision. A valid record proves issuance by this registry, not accreditation or the real-world identity of a student. This contract has no external audit. No mainnet use is intended.
+Credora explores how blockchain can provide publicly verifiable academic records while delivering an engaging digital learning experience.
 
-## Interview demo
+## ⚙️ How It Works
 
-Show a valid credential, revoke it and check the same ID. Explain the difference between a local practice record and the shared registry. Walk through the permission tests in tests/registry.js and the credential ID derived from chain, contract, wallet and course.
+### Student Workflow
+
+1. Connect a MetaMask wallet.
+2. Explore available courses.
+3. Enroll in a selected course.
+4. Complete the learning material and assessment.
+5. Receive a credential after instructor approval.
+6. Access and share the credential verification link.
+
+### Instructor Workflow
+
+1. Connect the authorized instructor wallet.
+2. Review student learning progress independently.
+3. Select the student wallet address and course.
+4. Issue a credential through the smart contract.
+5. Revoke a credential when necessary.
+
+### Verification Workflow
+
+Anyone can open a credential verification link and check its on-chain status without connecting a wallet.
+
+## 🏗️ System Architecture
+
+```text
+       Student / Instructor
+                |
+                v
+      Interactive 3D Frontend
+       Three.js + JavaScript
+                |
+                v
+             ethers.js
+                |
+                v
+        MetaMask / RPC
+                |
+                v
+      Solidity Smart Contract
+                |
+                v
+       Ethereum Sepolia
+                |
+                v
+       Credential Registry
+```
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Three.js | Interactive 3D environment |
+| WebGL | Hardware-accelerated graphics |
+| JavaScript | Application logic |
+| Vite | Development and production builds |
+| Solidity | Credential smart contract |
+| ethers.js v6 | Blockchain communication |
+| Ethereum Sepolia | Decentralized credential registry |
+| MetaMask | Wallet integration |
+| Ganache | Local smart contract testing |
+| Vercel | Web application deployment |
+
+## 📚 Available Courses
+
+- Blockchain Foundations
+- Smart Contracts
+- Decentralized Storage
+
+## 🔐 Smart Contract Functionality
+
+The credential registry records wallet addresses, course identifiers, issuance timestamps and revocation status on the Ethereum blockchain.
+
+The deploying wallet controls certificate issuance and revocation. Each credential has a unique identifier derived from its blockchain, registry, student wallet and course.
+
+This allows third parties to independently verify whether a credential was issued by the registry and whether it remains valid.
+
+## 🖥️ Running Locally
+
+Prerequisites:
+
+- Node.js 22
+- npm
+- WebGL-compatible browser
+
+```bash
+npm ci
+npm test
+npm run dev
+```
+
+Generate a production build:
+
+```bash
+npm run build
+```
+
+## 🌐 Blockchain Configuration
+
+For Ethereum Sepolia integration, configure the following public environment variables:
+
+```env
+VITE_REGISTRY=your_deployed_contract_address
+VITE_RPC_URL=your_sepolia_rpc_url
+```
+
+Without these variables, the application operates in demonstration mode using browser localStorage.
+
+Never expose private keys through frontend environment variables or GitHub.
+
+## 🌍 Potential Applications
+
+- Digital academic certificate verification
+- Online learning platforms
+- Professional training credentials
+- Institutional credential management
+- Recruitment and qualification verification
+- Blockchain-based educational infrastructure
+
+## 📌 Project Limitations
+
+Credora is an educational prototype, not an accredited university.
+
+Browser-based assessments do not independently prove course completion to the blockchain. Credential issuance requires instructor approval.
+
+The smart contract has not undergone an external security audit and is intended exclusively for testnet experimentation.
+
+## 🔮 Future Enhancements
+
+- Decentralized identity integration
+- Institutional issuer management
+- IPFS-based educational resources
+- Advanced learning analytics
+- Multi-instructor authorization
+- Expanded course library
+- Verifiable credential standards
+
+## 👨‍💻 Developer
+
+**Roshan Sinha**
+
+Computer Science & Engineering
+
+[Portfolio](https://roshansinhaportfolio.vercel.app/) | [LinkedIn](https://www.linkedin.com/in/roshansinha-tech/)
+
+## 🙏 Acknowledgements
+
+Inspired by the [Decentralised University](https://github.com/GymC0der/decentralised-university) project.
+
+Credora features a new interface, course content, Solidity implementation and immersive 3D campus experience.
+
+---
+
+*Building trust in education through decentralized technology.*
