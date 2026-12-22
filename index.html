@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#140e0b" />
+    <title>Credora University — Campus tour</title>
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true"></div>
+    <header>
+      <a class="logo" href="#home">CREDORA<br /><span>UNIVERSITY</span></a>
+      <nav>
+        <a href="#home">Home</a><a href="#library">Study hall</a
+        ><a href="#courses">Courses</a
+        ><button data-do="library">My learning</button
+        ><button data-do="verify">Verify certificate</button
+        ><button data-do="admin">Instructor desk</button>
+      </nav>
+      <button class="gold wallet" data-do="wallet" id="account">
+        Connect wallet</button
+      ><button class="menu" data-do="menu" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </header>
+    <main>
+      <div class="stop" id="home"></div>
+      <section class="home">
+        <div class="sign">CREDORA<span>UNIVERSITY</span></div>
+        <div class="intro">
+          <h1>OWN YOUR<br />LEARNING.</h1>
+          <a href="#library">↓ &nbsp; Scroll to explore</a>
+        </div>
+      </section>
+      <div class="stop" id="library"></div>
+      <section class="library">
+        <h2>YOUR STUDY<br />SPACE.</h2>
+        <article>
+          <h3>My learning</h3>
+          <p>
+            Pick up where you left off or revisit a certificate you’ve earned.
+          </p>
+          <a href="#courses" class="gold">Explore courses ↗</a
+          ><button data-do="library">View progress</button>
+        </article>
+      </section>
+      <div class="stop" id="courses"></div>
+      <section class="courses">
+        <div class="catalog">
+          <h2>CHOOSE YOUR COURSE.</h2>
+          <div id="list"></div>
+          <p id="note"></p>
+        </div>
+      </section>
+      <div class="stop" id="verify"></div>
+      <section class="verify service">
+        <article>
+          <small>University archives</small>
+          <h2>Verify a <br />certificate.</h2>
+          <p id="registryNote"></p>
+          <button class="gold" data-do="verify">Check certificate ↗</button>
+        </article>
+      </section>
+      <div class="stop" id="instructor"></div>
+      <section class="instructor service">
+        <article>
+          <small>Faculty office</small>
+          <h2>Instructor <br />desk.</h2>
+          <p id="facultyNote"></p>
+          <button class="gold" data-do="admin">Manage credentials ↗</button>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <button class="prev" aria-label="Previous stop">←</button
+      ><button class="next" aria-label="Next stop">→</button
+      ><span id="mode"></span>
+      <div class="track"></div>
+    </footer>
+    <dialog>
+      <button class="close" data-do="close" aria-label="Close">×</button>
+      <div id="panel"></div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
